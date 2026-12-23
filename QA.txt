@@ -1,0 +1,37 @@
+PSYflow 4D Product Studio V1.2 | Verification
+
+Runtime: Node.js 22.16.0, Chromium test harness. No Python runtime dependency.
+The browser test harness relayed requests to the actual Node server because
+this environment restricts browser localhost/file:// navigation.
+
+PASS - Named hkotwal and gtikekar login (starter credential), guest login.
+PASS - Admin inline catalog status change, progress becomes 100% on Done,
+       second session receives updated data, guest controls read-only.
+PASS - Direct guest API catalog mutation refused (HTTP 403).
+PASS - Collaborative mind-map template, note creation, text edit, live cursor
+       world coordinates, connected branch, undo/redo; second editor and guest
+       receive board data; stale whiteboard edit rejected (HTTP 409).
+PASS - Dark/light dashboard and brainstorming UI visually inspected, catalog
+       dropdowns expanded for readability, browser test reports no JS errors.
+PASS - Legacy V1.1-style JSON import preserves changed item, 100% progress,
+       comment and activity; seed catalog has 70 original records.
+PASS - Both editor roles authenticated, wrong password refused; guest item,
+       comment, board mutations and full backup download denied by server.
+PASS - Concurrent stale item and board updates rejected (HTTP 409).
+PASS - Full before/after audit, JSON persistence, live cursor presence.
+PASS - Stop server, copy application to another folder, restart against same
+       database. Catalog, board, comments and audit unchanged.
+PASS - Existing database refuses --init/--import without changing its bytes.
+PASS - Corrupted file causes startup failure; original bytes not replaced.
+PASS - Missing database causes startup failure unless explicit init/import.
+
+Limitations: no live corporate data was supplied or migrated; tests used isolated
+copies, with example edits only. No actual SharePoint/internal network/HTTPS
+deployment or Windows launcher run was possible here. The file:// preview is
+read-only; browser storage behavior varies. Verify on approved host and test
+backup restoration before using as a production workspace. Audit and backup
+retention should be managed by IT. Miro full feature parity is not claimed.
+
+Additional browser checks: PASS - actual dashboard completion increased to 2.6%
+(1 of 38 features); pen stroke created/deleted; dark catalog, item drawer,
+Kanban and dashboard rendered.
